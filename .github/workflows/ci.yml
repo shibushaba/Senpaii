@@ -2,8 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "fix/**"]
   pull_request:
+
+permissions:
+  contents: write
 
 jobs:
   test:
@@ -24,3 +27,16 @@ jobs:
         run: |
           npm install --global .
           node scripts/smoke-global-install.mjs
+      - name: Commit freshly compiled distribution on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if git diff --cached --quiet; then
+            echo "Compiled distribution is already up to date."
+          else
+            git commit -m "build: sync compiled CLI distribution"
+            git push
+          fi
