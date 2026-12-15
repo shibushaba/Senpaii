@@ -87,3 +87,32 @@ test("activation.yaml refreshes when the detected stack changes and the file is 
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("Claude-only install selects native Claude files and shared CDK core", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "cdk-kit-claude-test-"));
+  try {
+    const plan = await buildInstallPlan(root, assets, "claude");
+    assert.ok(plan.some(item => item.relativePath === "CLAUDE.md"));
+    assert.ok(plan.some(item => item.relativePath === ".claude/rules/00-core-contract.md"));
+    assert.ok(plan.some(item => item.relativePath === ".claude/skills/31-learn/SKILL.md"));
+    assert.ok(plan.some(item => item.relativePath === ".cdk/config.yaml"));
+    assert.ok(!plan.some(item => item.relativePath.startsWith(".cursor/")));
+    await applyInstallPlan(root, plan, assets, "claude");
+    assert.ok((await readFile(path.join(root, ".claude/skills/31-learn/SKILL.md"), "utf8")).includes("CDK"));
+    assert.ok((await readFile(path.join(root, "CLAUDE.md"), "utf8")).includes(".cdk/"));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("both-agent install includes Cursor, Claude Code and one shared CDK core", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "cdk-kit-both-test-"));
+  try {
+    const plan = await buildInstallPlan(root, assets, "both");
+    assert.ok(plan.some(item => item.relativePath.startsWith(".cursor/")));
+    assert.ok(plan.some(item => item.relativePath.startsWith(".claude/")));
+    assert.equal(plan.filter(item => item.relativePath === ".cdk/config.yaml").length, 1);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
