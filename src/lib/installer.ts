@@ -42,6 +42,7 @@ async function loadStaticAssets(assetsDir: string, agent: AgentTarget): Promise<
   for (const assetPath of await walkFiles(assetsDir)) {
     if (assetPath === ".cdk/activation.yaml") continue;
     if (assetPath.startsWith(".cursor/") && agent === "claude") continue;
+    if (assetPath === "CLAUDE.md" && agent === "cursor") continue;
     if (assetPath.startsWith(".claude/") && agent === "cursor") continue;
     const destination = destinationForAsset(assetPath);
     assets.set(destination, await readFile(path.join(assetsDir, assetPath.split("/").join(path.sep))));
