@@ -16,6 +16,7 @@ test("first install writes complete project memory structure, ignore policy, and
     assert.ok(plan.length > 0);
     assert.ok(plan.every(item => item.action === "create"));
     assert.ok(plan.some(item => item.relativePath === ".cdk/.gitignore"));
+    assert.ok(!plan.some(item => item.relativePath === "CLAUDE.md"));
     const result = await applyInstallPlan(root, plan, assets);
     assert.equal(result.created, plan.length);
     const config = await readFile(path.join(root, ".cdk", "config.yaml"), "utf8");
