@@ -63,7 +63,7 @@ cdk-kit profiles
 - 8 engineering rules (`00-core-contract` through `07-release-and-operations`) plus `08-learning-boundaries` and `09-proactive-learning`.
 - 41 engineering and learning workflows as Cursor commands (`00-cdk-init` through `40-learning-report`) and Claude Code skills (`.claude/skills/`).
 - Learning commands `00-cdk-init` and `31-learn` through `40-learning-report`.
-- 14 engineering skills plus `cdk-learning`, available natively to Cursor and Claude Code.
+- 13 engineering skills plus `cdk-learning` (14 total), available natively to Cursor and Claude Code.
 - 6 technology profiles in `.cdk/profiles/`.
 - 8 quality gates in `.cdk/quality-gates/`.
 - Operating docs in `.cdk/docs/`.
