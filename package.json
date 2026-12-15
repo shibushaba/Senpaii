@@ -19,7 +19,8 @@
   "scripts": {
     "compile": "node ./node_modules/typescript/lib/tsc.js -p tsconfig.json",
     "typecheck": "node ./node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit",
-    "test": "npm run compile && node --test"
+    "test": "npm run compile && node --test",
+    "prepare": "npm run compile"
   },
   "dependencies": {
     "commander": "^14.0.0"
