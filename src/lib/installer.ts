@@ -9,6 +9,7 @@ import {
 import { detectProject, renderActivationYaml } from "./project.js";
 import { normalizeNewlines } from "./text.js";
 
+export type AgentTarget = "cursor" | "claude" | "both";
 export type PlanAction = "create" | "update" | "unchanged" | "skip-conflict" | "skip-modified";
 export interface InstallPlanEntry { relativePath: string; action: PlanAction; reason?: string }
 
@@ -36,18 +37,21 @@ async function walkFiles(directory: string, base = directory): Promise<string[]>
   return files;
 }
 
-async function loadStaticAssets(assetsDir: string): Promise<Map<string, Buffer>> {
+async function loadStaticAssets(assetsDir: string, agent: AgentTarget): Promise<Map<string, Buffer>> {
   const assets = new Map<string, Buffer>();
   for (const assetPath of await walkFiles(assetsDir)) {
     if (assetPath === ".cdk/activation.yaml") continue;
+    if (assetPath.startsWith(".cursor/") && agent === "claude") continue;
+    if (assetPath === "CLAUDE.md" && agent === "cursor") continue;
+    if (assetPath.startsWith(".claude/") && agent === "cursor") continue;
     const destination = destinationForAsset(assetPath);
     assets.set(destination, await readFile(path.join(assetsDir, assetPath.split("/").join(path.sep))));
   }
   return assets;
 }
 
-async function loadAssets(projectRoot: string, assetsDir: string): Promise<Map<string, Buffer>> {
-  const assets = await loadStaticAssets(assetsDir);
+async function loadAssets(projectRoot: string, assetsDir: string, agent: AgentTarget): Promise<Map<string, Buffer>> {
+  const assets = await loadStaticAssets(assetsDir, agent);
   const project = await detectProject(projectRoot);
   assets.set(".cdk/activation.yaml", Buffer.from(renderActivationYaml(project), "utf8"));
   return new Map([...assets.entries()].sort(([a], [b]) => a.localeCompare(b)));
@@ -88,7 +92,7 @@ function resolveInsideProject(root: string, relativePath: string): string {
   return target;
 }
 
-export async function buildInstallPlan(projectRoot: string, assetsDir = bundledAssetsDir()): Promise<InstallPlanEntry[]> {
+export async function buildInstallPlan(projectRoot: string, assetsDir = bundledAssetsDir(), agent: AgentTarget = "cursor"): Promise<InstallPlanEntry[]> {
   const root = path.resolve(projectRoot);
   const rootInfo = await lstat(root);
   if (rootInfo.isSymbolicLink() || !rootInfo.isDirectory()) {
@@ -96,7 +100,7 @@ export async function buildInstallPlan(projectRoot: string, assetsDir = bundledA
   }
   const manifest = await readManifest(root);
   const managed = manifest?.files ?? {};
-  const assets = await loadAssets(root, assetsDir);
+  const assets = await loadAssets(root, assetsDir, agent);
   const plan: InstallPlanEntry[] = [];
 
   for (const [relativePath, sourceContent] of assets) {
@@ -130,12 +134,13 @@ export async function buildInstallPlan(projectRoot: string, assetsDir = bundledA
 export async function applyInstallPlan(
   projectRoot: string,
   _planned: InstallPlanEntry[],
-  assetsDir = bundledAssetsDir()
+  assetsDir = bundledAssetsDir(),
+  agent: AgentTarget = "cursor"
 ): Promise<{ created: number; updated: number; skipped: number; unchanged: number }> {
   const root = path.resolve(projectRoot);
   // Re-plan immediately before writing so files changed after the preview are protected.
-  const plan = await buildInstallPlan(root, assetsDir);
-  const assets = await loadAssets(root, assetsDir);
+  const plan = await buildInstallPlan(root, assetsDir, agent);
+  const assets = await loadAssets(root, assetsDir, agent);
   const previous = await readManifest(root);
   const files = { ...(previous?.files ?? {}) };
   let created = 0;

@@ -2,7 +2,7 @@
 
 **CDK Global CLI** installs the Cursor Development Kit into a project: rules, slash commands, skills, stack profiles, quality gates, and a project-local learning memory in `.cdk/`.
 
-Current release: **0.3.3**. Cursor is the first IDE adapter. The toolkit is markdown and YAML. There is no vector database and the CLI does not make network calls.
+Current release: **0.4.0**. CDK supports Cursor and Claude Code through native agent adapters, with one shared project-learning core. The toolkit is markdown and YAML. There is no vector database and the CLI does not make network calls.
 
 ## Requirements
 
@@ -29,14 +29,16 @@ npm install --global .
 ## Use CDK in a project
 
 ```powershell
-cdk-kit init --dry-run
-cdk-kit init
+cdk-kit init --agent cursor --dry-run
+cdk-kit init --agent cursor
+cdk-kit init --agent claude
+cdk-kit init --agent both
 cdk-kit doctor
 cdk-kit status
 cdk-kit profiles
 ```
 
-`init` prints the plan and asks before writing. `cdk-kit init --yes` applies the plan without a prompt. `cdk-kit update` reconciles managed files the same way.
+`init` prints the plan and asks before writing. `--agent` accepts `cursor` (the backward-compatible default), `claude`, or `both`. `cdk-kit init --yes` applies the plan without a prompt. `cdk-kit update --agent claude` reconciles the Claude Code adapter.
 
 ## Terminal commands
 
@@ -59,18 +61,19 @@ cdk-kit profiles
 ## What gets installed
 
 - 8 engineering rules (`00-core-contract` through `07-release-and-operations`) plus `08-learning-boundaries` and `09-proactive-learning`.
-- 30 engineering slash commands (`01-grill` through `30-verify`).
+- 41 engineering and learning workflows as Cursor commands (`00-cdk-init` through `40-learning-report`) and Claude Code skills (`.claude/skills/`).
 - Learning commands `00-cdk-init` and `31-learn` through `40-learning-report`.
-- 13 engineering skills plus `cdk-learning`.
+- 13 engineering skills plus `cdk-learning` (14 total), available natively to Cursor and Claude Code.
 - 6 technology profiles in `.cdk/profiles/`.
 - 8 quality gates in `.cdk/quality-gates/`.
 - Operating docs in `.cdk/docs/`.
 - Project memory directories, templates, and schemas in `.cdk/`.
 - `.cdk/activation.yaml`, generated from the repository. It records which profiles matched and which gates are active.
+- For Claude Code: a concise root `CLAUDE.md`, ten `.claude/rules/*.md` files and 55 native `.claude/skills/*/SKILL.md` workflows. Existing user-owned `CLAUDE.md` and `.claude/` files are preserved.
 
 Profiles and gates are reference material. The agent should read matched profiles and active gates, then confirm the stack from source. They do not override the repository.
 
-`09-proactive-learning` tells Cursor to search `.cdk/` before non-trivial work and to propose a lesson after a fix, a failed attempt, a review, or a release. Proposed lessons stay proposed until a person verifies them.
+The proactive-learning rules tell both Cursor and Claude Code to search `.cdk/` before non-trivial work and to propose a lesson after a fix, a failed attempt, a review, or a release. Proposed lessons stay proposed until a person verifies them.
 
 ## Global knowledge
 

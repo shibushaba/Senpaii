@@ -16,6 +16,7 @@ test("first install writes complete project memory structure, ignore policy, and
     assert.ok(plan.length > 0);
     assert.ok(plan.every(item => item.action === "create"));
     assert.ok(plan.some(item => item.relativePath === ".cdk/.gitignore"));
+    assert.ok(!plan.some(item => item.relativePath === "CLAUDE.md"));
     const result = await applyInstallPlan(root, plan, assets);
     assert.equal(result.created, plan.length);
     const config = await readFile(path.join(root, ".cdk", "config.yaml"), "utf8");
@@ -83,6 +84,35 @@ test("activation.yaml refreshes when the detected stack changes and the file is 
     assert.match(text, /id: python-django-fastapi\n {4}label: .*\n {4}status: matched/);
     assert.match(text, /id: database-change\n {4}label: .*\n {4}status: available/);
     assert.match(text, /id: incident\n {4}label: .*\n {4}status: available/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("Claude-only install selects native Claude files and shared CDK core", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "cdk-kit-claude-test-"));
+  try {
+    const plan = await buildInstallPlan(root, assets, "claude");
+    assert.ok(plan.some(item => item.relativePath === "CLAUDE.md"));
+    assert.ok(plan.some(item => item.relativePath === ".claude/rules/00-core-contract.md"));
+    assert.ok(plan.some(item => item.relativePath === ".claude/skills/31-learn/SKILL.md"));
+    assert.ok(plan.some(item => item.relativePath === ".cdk/config.yaml"));
+    assert.ok(!plan.some(item => item.relativePath.startsWith(".cursor/")));
+    await applyInstallPlan(root, plan, assets, "claude");
+    assert.ok((await readFile(path.join(root, ".claude/skills/31-learn/SKILL.md"), "utf8")).includes("CDK"));
+    assert.ok((await readFile(path.join(root, "CLAUDE.md"), "utf8")).includes(".cdk/"));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("both-agent install includes Cursor, Claude Code and one shared CDK core", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "cdk-kit-both-test-"));
+  try {
+    const plan = await buildInstallPlan(root, assets, "both");
+    assert.ok(plan.some(item => item.relativePath.startsWith(".cursor/")));
+    assert.ok(plan.some(item => item.relativePath.startsWith(".claude/")));
+    assert.equal(plan.filter(item => item.relativePath === ".cdk/config.yaml").length, 1);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

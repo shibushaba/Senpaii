@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — Multi-agent support
+- Add native Claude Code adapter using `CLAUDE.md`, `.claude/rules/` and `.claude/skills/`.
+- Add `cdk-kit init --agent cursor|claude|both` and matching agent selection for `update`.
+- Port all 41 CDK command workflows into Claude Code skills and mirror the 14 engineering skills.
+- Keep project memory, lessons, profiles and quality gates shared under `.cdk/`.
+- Extend doctor diagnostics to recognize either native agent integration.
+- Preserve existing and locally modified files through the existing SHA-256 manifest safety model.
+
 ## 0.3.3 — 2026-11-12
 
 - Installing from Git no longer runs a `prepare` script. npm was linking the global command at a temporary clone and then deleting that clone, so `cdk-kit` could not find `dist/cli.js`. The built file ships in the repository and is installed as a normal file.
