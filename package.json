@@ -1,16 +1,31 @@
 {
   "name": "cdk-kit",
-  "version": "0.3.3",
-  "description": "Global command-line installer and manager for the Cursor Development Kit",
+  "version": "0.4.0",
+  "description": "Global multi-agent CLI installer and manager for the Cursor Development Kit",
   "type": "module",
-  "bin": { "cdk-kit": "./dist/cli.js" },
-  "files": ["dist/", "assets/project/", "README.md", "LICENSE", "CHANGELOG.md"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "cdk-kit": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "assets/project/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "compile": "node ./node_modules/typescript/lib/tsc.js -p tsconfig.json",
     "typecheck": "node ./node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit",
     "test": "npm run compile && node --test"
   },
-  "dependencies": { "commander": "^14.0.0" },
-  "devDependencies": { "@types/node": "^22.15.0", "typescript": "^5.8.3" }
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
 }
