@@ -16,14 +16,17 @@ import { ENGINE_VERSION } from "./lib/manifest.js";
 const program = new Command();
 program
   .name("cdk-kit")
-  .description("Install and manage the Cursor Development Kit in any project")
+  .description("Install and manage the multi-agent Cursor Development Kit")
   .version(ENGINE_VERSION);
 
+const agentOption = (command: Command) => command.option("--agent <target>", "agent integration: cursor, claude, or both", "cursor");
+
 program.command("init")
-  .description("Preview and initialize CDK in the target project")
+  .description("Preview and initialize CDK for one or more coding agents")
   .argument("[path]", "project directory", ".")
   .option("-y, --yes", "apply the displayed plan without prompting")
   .option("--dry-run", "show planned changes without writing files")
+  .option("--agent <target>", "agent integration: cursor, claude, or both", "cursor")
   .action(runInit);
 
 program.command("doctor")
@@ -41,11 +44,11 @@ program.command("profiles")
   .argument("[path]", "project directory", ".")
   .action(runProfiles);
 
-program.command("update")
+agentOption(program.command("update")
   .description("Safely reconcile CDK-managed files to this CLI version")
   .argument("[path]", "project directory", ".")
   .option("-y, --yes", "apply the displayed plan without prompting")
-  .option("--dry-run", "show planned changes without writing files")
+  .option("--dry-run", "show planned changes without writing files"))
   .action(runUpdate);
 
 program.command("learn")
