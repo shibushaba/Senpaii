@@ -23,9 +23,12 @@ async function confirm() {
 }
 export async function runInit(target = ".", options = {}) {
     const root = path.resolve(target);
+    const agent = options.agent ?? "cursor";
+    if (!["cursor", "claude", "both"].includes(agent))
+        throw new Error("--agent must be cursor, claude, or both.");
     const project = await detectProject(root);
-    const plan = await buildInstallPlan(root);
-    stdout.write(`\nCDK project setup: ${project.name}\nProject: ${root}\nDetected profiles: ${project.profiles.join(", ") || "none (general guidance)"}\n`);
+    const plan = await buildInstallPlan(root, undefined, agent);
+    stdout.write(`\nCDK project setup: ${project.name}\nProject: ${root}\nAgent integration: ${agent}\nDetected profiles: ${project.profiles.join(", ") || "none (general guidance)"}\n`);
     const activeGates = project.gates.filter(gate => gate.status === "active").map(gate => gate.id);
     stdout.write(`Active quality gates: ${activeGates.join(", ")}\n\n`);
     printPlan(plan);
@@ -43,8 +46,8 @@ export async function runInit(target = ".", options = {}) {
         stdout.write("\nNothing changed. Re-run with --yes to apply the displayed plan.\n");
         return;
     }
-    const result = await applyInstallPlan(root, plan);
-    stdout.write(`\nCDK initialized. Created: ${result.created}, updated: ${result.updated}, skipped: ${result.skipped}, unchanged: ${result.unchanged}.\n`);
-    stdout.write("Project memory remains local to this repository. No application source files were changed.\n");
+    const result = await applyInstallPlan(root, plan, undefined, agent);
+    stdout.write(`\nCDK initialized for ${agent}. Created: ${result.created}, updated: ${result.updated}, skipped: ${result.skipped}, unchanged: ${result.unchanged}.\n`);
+    stdout.write("Project memory remains shared in .cdk/ across selected agents. No application source files were changed.\n");
 }
 //# sourceMappingURL=init.js.map

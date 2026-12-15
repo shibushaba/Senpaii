@@ -27,18 +27,24 @@ async function walkFiles(directory, base = directory) {
     }
     return files;
 }
-async function loadStaticAssets(assetsDir) {
+async function loadStaticAssets(assetsDir, agent) {
     const assets = new Map();
     for (const assetPath of await walkFiles(assetsDir)) {
         if (assetPath === ".cdk/activation.yaml")
+            continue;
+        if (assetPath.startsWith(".cursor/") && agent === "claude")
+            continue;
+        if (assetPath === "CLAUDE.md" && agent === "cursor")
+            continue;
+        if (assetPath.startsWith(".claude/") && agent === "cursor")
             continue;
         const destination = destinationForAsset(assetPath);
         assets.set(destination, await readFile(path.join(assetsDir, assetPath.split("/").join(path.sep))));
     }
     return assets;
 }
-async function loadAssets(projectRoot, assetsDir) {
-    const assets = await loadStaticAssets(assetsDir);
+async function loadAssets(projectRoot, assetsDir, agent) {
+    const assets = await loadStaticAssets(assetsDir, agent);
     const project = await detectProject(projectRoot);
     assets.set(".cdk/activation.yaml", Buffer.from(renderActivationYaml(project), "utf8"));
     return new Map([...assets.entries()].sort(([a], [b]) => a.localeCompare(b)));
@@ -82,7 +88,7 @@ function resolveInsideProject(root, relativePath) {
         throw new Error(`Unsafe managed path: ${relativePath}`);
     return target;
 }
-export async function buildInstallPlan(projectRoot, assetsDir = bundledAssetsDir()) {
+export async function buildInstallPlan(projectRoot, assetsDir = bundledAssetsDir(), agent = "cursor") {
     const root = path.resolve(projectRoot);
     const rootInfo = await lstat(root);
     if (rootInfo.isSymbolicLink() || !rootInfo.isDirectory()) {
@@ -90,7 +96,7 @@ export async function buildInstallPlan(projectRoot, assetsDir = bundledAssetsDir
     }
     const manifest = await readManifest(root);
     const managed = manifest?.files ?? {};
-    const assets = await loadAssets(root, assetsDir);
+    const assets = await loadAssets(root, assetsDir, agent);
     const plan = [];
     for (const [relativePath, sourceContent] of assets) {
         const destination = resolveInsideProject(root, relativePath);
@@ -121,11 +127,11 @@ export async function buildInstallPlan(projectRoot, assetsDir = bundledAssetsDir
     }
     return plan;
 }
-export async function applyInstallPlan(projectRoot, _planned, assetsDir = bundledAssetsDir()) {
+export async function applyInstallPlan(projectRoot, _planned, assetsDir = bundledAssetsDir(), agent = "cursor") {
     const root = path.resolve(projectRoot);
     // Re-plan immediately before writing so files changed after the preview are protected.
-    const plan = await buildInstallPlan(root, assetsDir);
-    const assets = await loadAssets(root, assetsDir);
+    const plan = await buildInstallPlan(root, assetsDir, agent);
+    const assets = await loadAssets(root, assetsDir, agent);
     const previous = await readManifest(root);
     const files = { ...(previous?.files ?? {}) };
     let created = 0;

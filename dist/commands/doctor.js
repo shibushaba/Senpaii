@@ -11,13 +11,21 @@ export async function runDoctor(target = ".") {
     const nodeMajor = Number(process.versions.node.split(".")[0]);
     checks.push({ label: "Node.js", ok: nodeMajor >= 20, detail: `v${process.versions.node} (requires >=20)` });
     checks.push({ label: "Project directory", ok: true, detail: root });
+    let cursorInstalled = false;
+    let claudeInstalled = false;
     try {
         await access(path.join(root, ".cursor"));
-        checks.push({ label: "Cursor integration", ok: true, detail: ".cursor/ exists" });
+        cursorInstalled = true;
     }
-    catch {
-        checks.push({ label: "Cursor integration", ok: false, detail: "Not initialized; run cdk-kit init" });
+    catch { /* not installed */ }
+    try {
+        await access(path.join(root, ".claude"));
+        claudeInstalled = true;
     }
+    catch { /* not installed */ }
+    checks.push({ label: "Cursor integration", ok: true, detail: cursorInstalled ? ".cursor/ exists" : "not selected" });
+    checks.push({ label: "Claude Code integration", ok: true, detail: claudeInstalled ? ".claude/ exists" : "not selected" });
+    checks.push({ label: "Agent integration", ok: cursorInstalled || claudeInstalled, detail: cursorInstalled || claudeInstalled ? "at least one native adapter is present" : "none found; run cdk-kit init --agent cursor|claude|both" });
     const manifest = await readManifest(root);
     checks.push({ label: "CDK manifest", ok: Boolean(manifest), detail: manifest ? `engine ${manifest.engineVersion}, ${Object.keys(manifest.files).length} managed files` : "Not installed" });
     checks.push({ label: "Project profile detection", ok: true, detail: project.profiles.join(", ") || "no profile matched; general guidance applies" });
