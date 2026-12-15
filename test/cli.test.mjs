@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 
 test("the compiled CLI exposes learning commands and its version", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.equal(pkg.scripts.prepare, "npm run compile");
+  assert.equal(pkg.scripts.prepare, undefined);
   assert.equal(pkg.bin["cdk-kit"], "./dist/cli.js");
   const version = spawnSync(process.execPath, ["dist/cli.js", "--version"], { encoding: "utf8" });
   assert.equal(version.status, 0, version.stderr);
