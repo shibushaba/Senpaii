@@ -18,7 +18,7 @@ test("the compiled CLI exposes learning commands and its version", () => {
   assert.equal(updateHelp.status, 0, updateHelp.stderr);
   assert.match(initHelp.stdout, /--agent <target>/);
   assert.match(updateHelp.stdout, /--agent <target>/);
-  for (const command of ["init", "doctor", "status", "profiles", "update", "learn", "knowledge", "promote", "sync", "retract", "uninstall"]) {
+  for (const command of ["init", "doctor", "status", "profiles", "update", "learn", "knowledge", "promote", "sync", "retract", "uninstall", "project", "work", "phase"]) {
     assert.match(help.stdout, new RegExp(`\\b${command}\\b`));
   }
 });

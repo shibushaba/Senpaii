@@ -1,3 +1,11 @@
+## 0.5.0 — Engineering delivery core (initial slice)
+- Add versioned project metadata and delivery state in `.cdk/project.json` and `.cdk/state.json`.
+- Add the E0–E10 engineering lifecycle and four risk-profile definitions as project-local assets.
+- Add project status and validation commands, JSON output, engineering work-item creation/list/status updates, and evidence-backed sequential phase transitions.
+- Add a shared project write lock and atomic state-file updates; stale locks fail closed and require manual verification before removal.
+- Add equivalent Cursor commands and Claude Code skills for project status, work intake, and phase advancement.
+- Preserve the existing installer manifest, technology profiles, quality gates, and project learning engine.
+
 # Changelog
 
 ## 0.4.0 — Multi-agent support

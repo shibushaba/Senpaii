@@ -2,7 +2,7 @@
 
 **CDK Global CLI** installs the Cursor Development Kit into a project: rules, slash commands, skills, stack profiles, quality gates, and a project-local learning memory in `.cdk/`.
 
-Current release: **0.4.0**. CDK supports Cursor and Claude Code through native agent adapters, with one shared project-learning core. The toolkit is markdown and YAML. There is no vector database and the CLI does not make network calls.
+Current release: **0.5.0**. CDK supports Cursor and Claude Code through native agent adapters, with one shared project-learning core and an initial engineering-delivery layer. Project delivery records use local JSON/Markdown files under `.cdk/`; no central database or vector database is required.
 
 ## Requirements
 
@@ -36,6 +36,12 @@ cdk-kit init --agent both
 cdk-kit doctor
 cdk-kit status
 cdk-kit profiles
+cdk-kit project init --risk-profile standard
+cdk-kit project status
+cdk-kit project validate
+cdk-kit work create "Add a feature" --type feature --priority high
+cdk-kit work list
+cdk-kit phase list
 ```
 
 `init` prints the plan and asks before writing. `--agent` accepts `cursor` (the backward-compatible default), `claude`, or `both`. `cdk-kit init --yes` applies the plan without a prompt. `cdk-kit update --agent claude` reconciles the Claude Code adapter.
@@ -57,6 +63,11 @@ cdk-kit profiles
 | `cdk-kit sync` | Rebuild the local index; refresh `.cdk/global-mirror/` only when the project opts in |
 | `cdk-kit retract GLB-YYYYMMDD-001 --yes` | Move one approved global lesson into the local archive |
 | `cdk-kit uninstall` | Remove unchanged CDK-managed files |
+| `cdk-kit project init` | Preview or initialize delivery project metadata and lifecycle state |
+| `cdk-kit project status` | Show current engineering phase, risk profile and work summary |
+| `cdk-kit project validate` | Validate project metadata, state, lifecycle and work items |
+| `cdk-kit work create/list/update` | Manage engineering work items with stable IDs |
+| `cdk-kit phase list/advance` | Inspect E0–E10 lifecycle and record evidence-backed phase transitions |
 
 ## What gets installed
 
@@ -67,13 +78,21 @@ cdk-kit profiles
 - 6 technology profiles in `.cdk/profiles/`.
 - 8 quality gates in `.cdk/quality-gates/`.
 - Operating docs in `.cdk/docs/`.
-- Project memory directories, templates, and schemas in `.cdk/`.
+- Project learning memory plus delivery catalogs, schemas, and work-item storage under `.cdk/`.
 - `.cdk/activation.yaml`, generated from the repository. It records which profiles matched and which gates are active.
 - For Claude Code: a concise root `CLAUDE.md`, ten `.claude/rules/*.md` files and 55 native `.claude/skills/*/SKILL.md` workflows. Existing user-owned `CLAUDE.md` and `.claude/` files are preserved.
 
 Profiles and gates are reference material. The agent should read matched profiles and active gates, then confirm the stack from source. They do not override the repository.
 
 The proactive-learning rules tell both Cursor and Claude Code to search `.cdk/` before non-trivial work and to propose a lesson after a fix, a failed attempt, a review, or a release. Proposed lessons stay proposed until a person verifies them.
+
+## Engineering delivery core (v0.5.0)
+
+The first delivery slice adds `.cdk/project.json`, `.cdk/state.json`, the E0–E10 engineering lifecycle, four engineering-risk profiles, stable work items, validation, status, and sequential phase transitions. It also installs equivalent Cursor commands and Claude Code skills. Delivery metadata is separate from the existing learning memory and installer manifest.
+
+Phase advances and work status changes are human-authorized record updates. The entered approver/evidence fields are project notes, not cryptographic signatures. A local file lock prevents concurrent delivery writers from silently colliding. See `.cdk/docs/DELIVERY-MANUAL.md` in an initialized project.
+
+The first v0.5 slice does not yet include the local dashboard, computed quality gates, full test/defect/traceability management, or deployment automation; those remain later milestones.
 
 ## Global knowledge
 

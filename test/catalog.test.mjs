@@ -51,10 +51,12 @@ test("all original CDK v1.0 rules, commands, and skills are present", async () =
   assert.equal(originalSkills.length, 13);
 });
 
-test("all six technology profiles, eight quality gates and six toolkit docs are bundled", async () => {
+test("all six technology profiles, eight quality gates and toolkit docs are bundled", async () => {
   assert.equal((await names(".cdk/profiles")).size, 6);
   assert.equal((await names(".cdk/quality-gates")).size, 8);
-  assert.equal((await names(".cdk/docs")).size, 6);
+  const docs = await names(".cdk/docs");
+  assert.equal(docs.size, 7);
+  assert.ok(docs.has("DELIVERY-MANUAL.md"));
 });
 
 test("profile detection requires repository evidence and reports relevant stacks", async () => {

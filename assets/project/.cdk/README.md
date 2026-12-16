@@ -28,7 +28,22 @@ This directory is the learning record for this project only. Another repository 
 - `quality-gates/`: checklists; use the ones `activation.yaml` marks active
 - `docs/`: operating manual for the kit
 - `global-mirror/`: local summaries written by `cdk-kit sync` only when global knowledge is enabled
+- `project.json` and `state.json`: separate engineering-delivery metadata and lifecycle state
+- `delivery/`: versioned lifecycle and engineering-risk catalogs
+- `work-items/`, `plans/`, `risks/`, `approvals/`, `evidence/`: delivery records and their supporting material
+- `.delivery.lock`: transient lock used to serialize delivery-state writes
 - `templates/` and `schemas/`: shapes for new records
+
+## Engineering delivery commands (CDK v0.5.0)
+
+- `cdk-kit project init --risk-profile standard` previews delivery project setup; add `--yes` to write metadata and state.
+- `cdk-kit project status` displays the current engineering phase and work summary.
+- `cdk-kit project validate` checks the delivery records and catalogs.
+- `cdk-kit work create "Title" --type feature --priority high` previews a work item; add `--yes` to save it.
+- `cdk-kit work list` and `cdk-kit work update WORK-0001 --status in-progress --yes` manage work records.
+- `cdk-kit phase list` displays E0–E10; `cdk-kit phase advance --approved-by "Name / role" --evidence "Evidence" --yes` records a human-entered transition.
+
+Engineering delivery data is distinct from learning memory. It is stored in `.cdk/project.json`, `.cdk/state.json`, `.cdk/work-items/`, and the delivery catalogs. Do not put credentials or customer payloads in these records.
 
 ## Terminal commands
 

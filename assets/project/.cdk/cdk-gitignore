@@ -16,3 +16,6 @@
 # Local scratch and temporary validation data.
 *.tmp
 *.local
+
+# Transient lock for the local engineering-delivery state writer.
+/.delivery.lock

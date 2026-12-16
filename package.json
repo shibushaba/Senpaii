@@ -1,7 +1,7 @@
 {
   "name": "cdk-kit",
-  "version": "0.4.0",
-  "description": "Global multi-agent CLI installer and manager for the Cursor Development Kit",
+  "version": "0.5.0",
+  "description": "Engineering delivery framework and multi-agent CLI for Cursor and Claude Code",
   "type": "module",
   "bin": {
     "cdk-kit": "./dist/cli.js"

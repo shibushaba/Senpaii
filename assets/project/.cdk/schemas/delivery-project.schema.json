@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdk-kit.local/schemas/delivery-project.schema.json",
+  "title": "CDK Delivery Project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "createdAt",
+    "engineVersion",
+    "riskProfile",
+    "technologyProfiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "engineVersion": {
+      "type": "string"
+    },
+    "riskProfile": {
+      "enum": [
+        "lightweight",
+        "standard",
+        "enhanced",
+        "critical"
+      ]
+    },
+    "technologyProfiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
