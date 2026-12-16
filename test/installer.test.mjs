@@ -39,7 +39,7 @@ test("first install writes complete project memory structure, ignore policy, and
     assert.ok((await readFile(path.join(root, ".cdk", "delivery", "lifecycle.json"), "utf8")).includes('"id": "E10"'));
     assert.ok((await readFile(path.join(root, ".cdk", "delivery", "risk-profiles.json"), "utf8")).includes('"id": "critical"'));
     assert.ok((await readFile(path.join(root, ".cursor", "commands", "41-project-status.md"), "utf8")).includes("current phase"));
-    assert.ok((await readFile(path.join(root, ".claude", "skills", "43-phase-advance", "SKILL.md"), "utf8")).includes("human"));
+    assert.ok((await readFile(path.join(root, ".cursor", "commands", "43-phase-advance.md"), "utf8")).includes("human"));
     const manifest = JSON.parse(await readFile(path.join(root, ".cdk", "cli-manifest.json"), "utf8"));
     assert.equal(Object.keys(manifest.files).length, plan.length);
     assert.ok(Object.hasOwn(manifest.files, ".cdk/.gitignore"));
@@ -108,6 +108,7 @@ test("Claude-only install selects native Claude files and shared CDK core", asyn
     assert.ok(!plan.some(item => item.relativePath.startsWith(".cursor/")));
     await applyInstallPlan(root, plan, assets, "claude");
     assert.ok((await readFile(path.join(root, ".claude/skills/31-learn/SKILL.md"), "utf8")).includes("CDK"));
+    assert.ok((await readFile(path.join(root, ".claude/skills/43-phase-advance/SKILL.md"), "utf8")).includes("human"));
     assert.ok((await readFile(path.join(root, "CLAUDE.md"), "utf8")).includes(".cdk/"));
   } finally {
     await rm(root, { recursive: true, force: true });
