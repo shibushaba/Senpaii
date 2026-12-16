@@ -12,6 +12,7 @@ import { runPromote } from "./commands/promote.js";
 import { runSync } from "./commands/sync.js";
 import { runRetract } from "./commands/retract.js";
 import { ENGINE_VERSION } from "./lib/manifest.js";
+import { registerDeliveryCommands } from "./commands/delivery.js";
 const program = new Command();
 program
     .name("cdk-kit")
@@ -78,6 +79,7 @@ program.command("uninstall")
     .option("-y, --yes", "confirm removal")
     .option("--dry-run", "show what would be inspected without changes")
     .action(runUninstall);
+registerDeliveryCommands(program);
 program.showHelpAfterError();
 program.parseAsync(process.argv).catch((error) => {
     const message = error instanceof Error ? error.message : String(error);
