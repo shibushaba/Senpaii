@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "phases": [
+    {
+      "id": "E0",
+      "name": "Project context",
+      "purpose": "Establish repository, stack, constraints, risk profile and operating assumptions.",
+      "outputs": [
+        "Project metadata",
+        "Engineering context",
+        "Initial risk profile"
+      ]
+    },
+    {
+      "id": "E1",
+      "name": "Work intake",
+      "purpose": "Understand the request and define a testable engineering outcome.",
+      "outputs": [
+        "Work item",
+        "Expected outcome",
+        "Scope and acceptance criteria"
+      ]
+    },
+    {
+      "id": "E2",
+      "name": "Repository discovery",
+      "purpose": "Inspect relevant implementation and identify impact, dependencies and unknowns.",
+      "outputs": [
+        "Repository discovery report",
+        "Impact assessment",
+        "Known unknowns"
+      ]
+    },
+    {
+      "id": "E3",
+      "name": "Technical plan",
+      "purpose": "Break approved work into bounded, sequenced and verifiable tasks.",
+      "outputs": [
+        "Implementation plan",
+        "Task sequence",
+        "Verification plan"
+      ]
+    },
+    {
+      "id": "E4",
+      "name": "Design and decisions",
+      "purpose": "Record technical decisions required for this change.",
+      "outputs": [
+        "ADRs where needed",
+        "API or data contracts",
+        "Security and UX notes"
+      ]
+    },
+    {
+      "id": "E5",
+      "name": "Development preparation",
+      "purpose": "Confirm branch, environment, configuration, dependency and test prerequisites.",
+      "outputs": [
+        "Development readiness checklist",
+        "Environment assumptions",
+        "Migration plan if needed"
+      ]
+    },
+    {
+      "id": "E6",
+      "name": "Implementation",
+      "purpose": "Execute approved tasks as small, reviewable changes.",
+      "outputs": [
+        "Code changes",
+        "Updated work status",
+        "Implementation notes"
+      ]
+    },
+    {
+      "id": "E7",
+      "name": "Verification",
+      "purpose": "Test acceptance criteria, regressions, security and failure paths.",
+      "outputs": [
+        "Test results",
+        "Defect records",
+        "Evidence references"
+      ]
+    },
+    {
+      "id": "E8",
+      "name": "Review and release readiness",
+      "purpose": "Review the change, traceability, documentation and remaining risks.",
+      "outputs": [
+        "Review record",
+        "Traceability report",
+        "Release readiness assessment"
+      ]
+    },
+    {
+      "id": "E9",
+      "name": "Deployment and recovery",
+      "purpose": "Execute an authorized deployment plan and verify operational health.",
+      "outputs": [
+        "Deployment record",
+        "Smoke-test evidence",
+        "Rollback or recovery record"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "Handover and operations feedback",
+      "purpose": "Record service ownership, known issues, support and improvement feedback.",
+      "outputs": [
+        "Handover record",
+        "Operational feedback",
+        "Learning proposals"
+      ]
+    }
+  ]
+}

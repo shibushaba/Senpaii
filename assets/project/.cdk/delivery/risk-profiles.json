@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "lightweight",
+      "label": "Lightweight",
+      "description": "Static sites, prototypes and low-impact internal tools.",
+      "controls": [
+        "Work item with acceptance criteria",
+        "Relevant tests",
+        "Basic review"
+      ]
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "description": "Typical SaaS features, CRM and business applications.",
+      "controls": [
+        "Work-to-test traceability",
+        "Security and regression review",
+        "Release readiness checks"
+      ]
+    },
+    {
+      "id": "enhanced",
+      "label": "Enhanced",
+      "description": "Multi-role systems, sensitive workflows and complex integrations.",
+      "controls": [
+        "Formal technical decisions",
+        "Owned risk register",
+        "Broader QA and UAT where relevant",
+        "Backup and rollback evidence"
+      ]
+    },
+    {
+      "id": "critical",
+      "label": "Critical",
+      "description": "High financial, safety, privacy or availability impact.",
+      "controls": [
+        "Explicit protected-action approvals",
+        "Strong security and recovery evidence",
+        "Independent review where possible",
+        "Documented production authorization"
+      ]
+    }
+  ]
+}

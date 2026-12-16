@@ -32,6 +32,14 @@ test("first install writes complete project memory structure, ignore policy, and
       const info = await stat(path.join(root, ".cdk", directory));
       assert.ok(info.isDirectory(), `expected .cdk/${directory} to exist`);
     }
+    for (const directory of ["delivery", "work-items", "plans", "risks", "approvals", "evidence"]) {
+      const info = await stat(path.join(root, ".cdk", directory));
+      assert.ok(info.isDirectory(), `expected .cdk/${directory} to exist`);
+    }
+    assert.ok((await readFile(path.join(root, ".cdk", "delivery", "lifecycle.json"), "utf8")).includes('"id": "E10"'));
+    assert.ok((await readFile(path.join(root, ".cdk", "delivery", "risk-profiles.json"), "utf8")).includes('"id": "critical"'));
+    assert.ok((await readFile(path.join(root, ".cursor", "commands", "41-project-status.md"), "utf8")).includes("current phase"));
+    assert.ok((await readFile(path.join(root, ".claude", "skills", "43-phase-advance", "SKILL.md"), "utf8")).includes("human"));
     const manifest = JSON.parse(await readFile(path.join(root, ".cdk", "cli-manifest.json"), "utf8"));
     assert.equal(Object.keys(manifest.files).length, plan.length);
     assert.ok(Object.hasOwn(manifest.files, ".cdk/.gitignore"));
