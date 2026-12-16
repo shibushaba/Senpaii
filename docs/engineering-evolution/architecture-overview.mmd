@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph Interfaces
+    CLI[CDK CLI]
+    CUR[Cursor native adapter]
+    CLAUDE[Claude Code native adapter]
+    WEB[Local dashboard]
+  end
+  subgraph Core[Shared TypeScript core]
+    DOMAIN[Domain and policy]
+    APP[Application services]
+    SCHEMA[Schema validation and migrations]
+  end
+  STORE[(Project-local .cdk files)]
+  CLI --> APP
+  CUR --> APP
+  CLAUDE --> APP
+  WEB --> APP
+  APP --> DOMAIN
+  APP --> SCHEMA
+  DOMAIN --> STORE
+  SCHEMA --> STORE
