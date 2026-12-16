@@ -5,14 +5,18 @@ import path from "node:path";
 
 const windows = process.platform === "win32";
 const prefix = execSync("npm prefix --global", { encoding: "utf8", shell: windows }).trim();
+const moduleRoot = execSync("npm root --global", { encoding: "utf8", shell: windows }).trim();
 const binDirectory = windows ? prefix : path.join(prefix, "bin");
 const executable = path.join(binDirectory, windows ? "cdk-kit.cmd" : "cdk-kit");
+const cliEntry = path.join(moduleRoot, "cdk-kit", "dist", "cli.js");
 
 await access(executable);
-process.env.PATH = binDirectory + path.delimiter + (process.env.PATH ?? "");
+await access(cliEntry);
 
 function run(args) {
-  const result = spawnSync("cdk-kit", args, { stdio: "inherit", shell: windows });
+  // Invoke the installed Node entry point directly. This preserves spaces in
+  // positional arguments on Windows, where shell:true can split array values.
+  const result = spawnSync(process.execPath, [cliEntry, ...args], { stdio: "inherit" });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error("cdk-kit " + args.join(" ") + " failed with exit code " + result.status);
 }
