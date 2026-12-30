@@ -74,13 +74,14 @@ cdk-kit phase list
 - 8 engineering rules (`00-core-contract` through `07-release-and-operations`) plus `08-learning-boundaries` and `09-proactive-learning`.
 - 41 engineering and learning workflows as Cursor commands (`00-cdk-init` through `40-learning-report`) and Claude Code skills (`.claude/skills/`).
 - Learning commands `00-cdk-init` and `31-learn` through `40-learning-report`.
-- 13 engineering skills plus `cdk-learning` (14 total), available natively to Cursor and Claude Code.
+- 14 engineering/specialist skills plus `cdk-learning` (15 total), available natively to Cursor and Claude Code.
 - 6 technology profiles in `.cdk/profiles/`.
 - 8 quality gates in `.cdk/quality-gates/`.
 - Operating docs in `.cdk/docs/`.
+- Advanced 3D Realism & Visual Fidelity specialist skill, with shared references/templates under `.cdk/skills/advanced-3d-visual-fidelity/`, native Cursor and Claude Code skill adapters, and Cursor commands `44-3d-master` through `48-3d-optimize`.
 - Project learning memory plus delivery catalogs, schemas, and work-item storage under `.cdk/`.
 - `.cdk/activation.yaml`, generated from the repository. It records which profiles matched and which gates are active.
-- For Claude Code: a concise root `CLAUDE.md`, ten `.claude/rules/*.md` files and 55 native `.claude/skills/*/SKILL.md` workflows. Existing user-owned `CLAUDE.md` and `.claude/` files are preserved.
+- For Claude Code: a concise root `CLAUDE.md`, ten `.claude/rules/*.md` files and 56 native `.claude/skills/*/SKILL.md` workflows. Existing user-owned `CLAUDE.md` and `.claude/` files are preserved.
 
 Profiles and gates are reference material. The agent should read matched profiles and active gates, then confirm the stack from source. They do not override the repository.
 
